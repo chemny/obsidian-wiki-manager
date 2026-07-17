@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+__pycache__/
+*.py[cod]
+*.zip
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+publish-check-report.json
+smoke-test-report.json
+se-quality-report.json

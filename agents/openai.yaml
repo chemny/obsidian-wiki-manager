@@ -1,0 +1,4 @@
+interface:
+  display_name: "Obsidian Wiki Manager"
+  short_description: "安全建立、接入并持续维护 Obsidian 个人 AI Wiki"
+  default_prompt: "使用 $obsidian-wiki-manager 检查我的 Obsidian Vault，先预览，再安全建立、查询或维护知识库。"

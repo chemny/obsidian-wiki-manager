@@ -1,0 +1,42 @@
+schema_version: 2
+manager: obsidian-wiki-manager
+
+paths:
+  inbox: 00-Inbox
+  clippings: 00-Inbox/Clippings
+  sources:
+    - 10-Sources
+  wiki: 20-Wiki
+  context: 30-Context
+  system: 90-Wiki-Manager
+
+permissions:
+  inbox: read_only
+  clippings: read_only
+  sources: read_only
+  wiki: read_write
+  context: confirm_before_write
+  system: controlled_write
+
+context:
+  mode: local
+  runtime_brief: null
+  route_mode: builtin
+  excluded_roots: []
+
+scan:
+  extensions:
+    - .md
+    - .txt
+    - .pdf
+    - .docx
+    - .html
+    - .htm
+    - .epub
+  excluded_files: []
+
+search:
+  additional_roots: []
+  product_roots: []
+  feishu_roots: []
+  excluded_roots: []
