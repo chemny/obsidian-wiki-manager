@@ -7,7 +7,7 @@ description: >-
   AI 知识库、资料整理、知识查询、知识更新或知识库体检时使用。Use this skill when the user needs Obsidian AI Wiki setup,
   knowledge ingestion, retrieval, maintenance, health checks, relationship enrichment, project feedback, or freshness audits.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Obsidian Wiki Manager

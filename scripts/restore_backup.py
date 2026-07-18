@@ -5,29 +5,33 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import tempfile
 from pathlib import Path
 
 from backup_common import load_verified_backup
 from vault_common import VaultError, safe_target
-from wiki_common import atomic_write_text
 
 
 def atomic_write_bytes(path: Path, data: bytes) -> None:
+    """Atomically restore the exact bytes stored in the backup."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_name: str | None = None
     try:
-        text = data.decode("utf-8")
-    except UnicodeDecodeError:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_name(f".{path.name}.owm-restore.tmp")
-        if temporary.exists():
-            raise VaultError(f"恢复临时文件已存在：{temporary}")
-        try:
-            temporary.write_bytes(data)
-            temporary.replace(path)
-        finally:
-            if temporary.exists():
-                temporary.unlink()
-    else:
-        atomic_write_text(path, text)
+        with tempfile.NamedTemporaryFile(
+            dir=path.parent,
+            prefix=f".{path.name}.owm-restore.",
+            suffix=".tmp",
+            delete=False,
+        ) as handle:
+            temporary_name = handle.name
+            handle.write(data)
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.replace(temporary_name, path)
+    finally:
+        if temporary_name and Path(temporary_name).exists():
+            Path(temporary_name).unlink()
 
 
 def main() -> int:

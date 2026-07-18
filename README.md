@@ -34,7 +34,7 @@ All consequential workflows are preview-first. Scripts handle deterministic work
 
 ## Platform Compatibility
 
-Designed for Codex and Claude Code. Codex has been tested on macOS. Claude Code, Linux, Windows, and OpenClaw have not been tested in this release.
+Designed for Codex and Claude Code. Codex has been tested on macOS and Windows. Claude Code, Linux, and OpenClaw have not been tested in this release.
 
 ## Install
 

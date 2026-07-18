@@ -34,7 +34,7 @@ Skill 会把知识库分成不同的所有权区域：Inbox 和 Sources 由用�
 
 ## 平台兼容性
 
-面向 Codex 和 Claude Code 设计。Codex 已在 macOS 上完成测试；Claude Code、Linux、Windows 和 OpenClaw 本版本未做实测。
+面向 Codex 和 Claude Code 设计。Codex 已在 macOS 和 Windows 上完成测试；Claude Code、Linux 和 OpenClaw 本版本未做实测。
 
 ## 安装
 
